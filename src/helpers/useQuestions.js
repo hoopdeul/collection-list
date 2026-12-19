@@ -14,8 +14,12 @@ export const useQuestions = (filters, debounceSearch, page, setPage) => {
 
   const { spec, skills, complexity, rate } = filters;
 
+  const skillsKey = skills.join(",");
+  const complexityKey = complexity.join(",");
+  const rateKey = rate.join(",");
+
   useEffect(() => {
-    let isActual = true;
+    const controller = new AbortController();
 
     const fetchQuestions = async () => {
       setIsLoading(true);
@@ -25,10 +29,19 @@ export const useQuestions = (filters, debounceSearch, page, setPage) => {
         const data = await getQuestions(
           page,
           PAGE_SIZE,
-          buildQuestionParams({ spec, skills, complexity, rate }, debounceSearch)
+          buildQuestionParams(
+            {
+              spec,
+              skills: skillsKey ? skillsKey.split(",").map(Number) : [],
+              complexity: complexityKey ? complexityKey.split(",").map(Number) : [],
+              rate: rateKey ? rateKey.split(",").map(Number) : []
+            },
+            debounceSearch
+          ),
+          controller.signal
         );
 
-        if (!isActual) return;
+        if (controller.signal.aborted) return;
 
         const newTotalPages = getTotalPages(data.total, PAGE_SIZE);
 
@@ -43,13 +56,14 @@ export const useQuestions = (filters, debounceSearch, page, setPage) => {
 
         setQuestions(data.data);
       } catch (error) {
-        if (isActual) {
-          console.error("Ошибка загрузки вопросов:", error);
-          setError(error);
-          setQuestions([]);
-        }
+        if (error.code === "ERR_CANCELED") return;
+
+        if (controller.signal.aborted) return;
+        console.error("Ошибка загрузки вопросов:", error);
+        setError(error);
+        setQuestions([]);
       } finally {
-        if (isActual) {
+        if (!controller.signal.aborted) {
           setIsLoading(false);
         }
       }
@@ -58,9 +72,9 @@ export const useQuestions = (filters, debounceSearch, page, setPage) => {
     fetchQuestions();
 
     return () => {
-      isActual = false;
+      controller.abort();
     };
-  }, [page, spec, skills, complexity, rate, debounceSearch, retryCount, setPage]);
+  }, [page, spec, skillsKey, complexityKey, rateKey, debounceSearch, retryCount, setPage]);
 
   const retry = () => {
     setRetryCount((prev) => prev + 1);
