@@ -9,16 +9,17 @@ import AnswerContent from '../AnswerContent/AnswerContent';
 const QuestionPage = () => {
     const { id } = useParams();
     const location = useLocation();
+    
+    const initialQuestion = location.state?.question ?? null;
 
-    const [question, setQuestion] = useState(
-        location.state?.question ?? null
-    );
-    const [isLoading, setIsLoading] = useState(true);
+    const [question, setQuestion] = useState(initialQuestion);
+    const [isLoading, setIsLoading] = useState(!initialQuestion);
     const [error, setError] = useState(null);
-    const [retryCount, setRetryCount] = useState(0);
     const navigate = useNavigate();
 
     useEffect(() => {
+        if (initialQuestion) return;
+        const controller = new AbortController();
         let isActual = true;
 
         const load = async () => {
@@ -26,9 +27,12 @@ const QuestionPage = () => {
             setError(null);
 
             try {
-                const data = await getQuestionById(id);
+                const data = await getQuestionById(id, controller.signal);
                 if (isActual) setQuestion(data);
             } catch (err) {
+                if (err?.name === 'CanceledError' || err?.code === 'ERR_CANCELED') {
+                    return;
+                }
                 if (isActual) setError(err);
             } finally {
                 if (isActual) setIsLoading(false);
@@ -39,8 +43,9 @@ const QuestionPage = () => {
 
         return () => {
             isActual = false;
+            controller.abort();
         };
-    }, [id, retryCount]);
+    }, [id, initialQuestion]);
 
     if (!question && isLoading) {
         return <Skeleton type="question" />;
@@ -50,13 +55,6 @@ const QuestionPage = () => {
         return (
             <div className={styles.notFound}>
                 <p>Не удалось загрузить вопрос.</p>
-
-                <button
-                    type="button"
-                    onClick={() => setRetryCount(n => n + 1)}
-                >
-                    Повторить
-                </button>
 
                 <Link to="/questions">
                     ← Вернуться к списку
@@ -76,7 +74,6 @@ const QuestionPage = () => {
 
             <div className={styles.layout}>
 
-                {/* ОСНОВНАЯ ЧАСТЬ */}
                 <div className={styles.content}>
 
                     <div className={styles.questionCard}>
@@ -98,7 +95,6 @@ const QuestionPage = () => {
 
                     </div>
 
-                    {/* КОРОТКИЙ ОТВЕТ */}
                     {question.shortAnswer && (
                         <div className={styles.answerCard}>
                             <p className={styles.sectionTitle}>Короткий ответ</p>
@@ -107,7 +103,6 @@ const QuestionPage = () => {
                     )}
 
 
-                    {/* РАЗВЁРНУТЫЙ ОТВЕТ */}
                     {question.longAnswer && (
                         <section className={styles.answerCard}>
                             <p className={styles.sectionTitle}>Развёрнутый ответ</p>
@@ -117,7 +112,6 @@ const QuestionPage = () => {
 
                 </div>
 
-                {/* БОКОВАЯ ПАНЕЛЬ */}
                 <aside className={styles.sidebar}>
 
                     <div className={styles.sidebarSection}>

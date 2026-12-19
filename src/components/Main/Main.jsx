@@ -18,19 +18,24 @@ const Main = () => {
             const nextValue =
                 typeof updater === 'function' ? updater(prevValue) : updater;
 
-            return serializeFilters({ ...prevFilters, [key]: nextValue });
+            const next = serializeFilters({ ...prevFilters, [key]: nextValue });
+            delete next.page;
+
+            return next;
         }, { replace: true });
     }, [setSearchParams]);
 
     const setPage = useCallback((nextPage) => {
         setSearchParams(prev => {
-            const nextParams = serializeFilters(parseFilters(prev));
+            const next = new URLSearchParams(prev);
 
             if (nextPage > 1) {
-                nextParams.page = String(nextPage);
+                next.set('page', String(nextPage));
+            } else {
+                next.delete('page');
             }
 
-            return nextParams;
+            return next;
         }, { replace: true });
     }, [setSearchParams]);
     
