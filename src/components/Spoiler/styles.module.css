@@ -1,0 +1,54 @@
+.spoilerBody {
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, margin-top 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.spoilerOpen {
+    max-height: 2000px;
+}
+
+.details {
+    display: flex;
+    gap: 40px;
+}
+
+.details p {
+    background-color: #f8f8f8;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-top: 24px;
+    line-height: 120%;
+}
+
+.number {
+    background-color: #6a0bff;
+    border-radius: 4px;
+    padding: 2px 4px;
+    color: #ffffff;
+    margin-left: 12px;
+    font-weight: 600;
+}
+
+.detailsLink {
+    font-size: 16px;
+    color: #6a0bff;
+    font-weight: 600;
+    cursor: pointer;
+    display: block;
+    margin-left: auto;
+    padding-bottom: 8px;
+}
+
+.detailsLink:hover {
+    text-decoration: underline;
+}
+
+.answerText {
+    margin-bottom: 16px;
+}

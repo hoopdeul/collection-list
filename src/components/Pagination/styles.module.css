@@ -1,0 +1,47 @@
+.pagination {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+}
+
+.previousBtn,
+.nextBtn {
+    background-color: #ffffff;
+    border: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.pageNumber {
+    display: flex;
+    gap: 10px;
+}
+
+.pageNumber button {
+    background-color: #ffffff;
+    border: 0;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.pageNumber button:disabled {
+    padding: 2px 6px;
+    background-color: #6a0bff;
+    border-radius: 2px;
+    color: #ffffff;
+}
+
+.previousBtn:hover:not(:disabled),
+.nextBtn:hover:not(:disabled) {
+    background-color: #e1ceff;
+}
+
+.previousBtn:disabled,
+.nextBtn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}

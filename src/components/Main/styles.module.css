@@ -1,0 +1,17 @@
+.main {
+    width: 100%;
+    max-width: 1216px;
+    margin: 0px auto;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    margin-bottom: 130px;
+    align-items: flex-start;
+}
+
+@media (min-width: 1440px) {
+    .main {
+        margin-top: 40px;
+    }
+}
+
