@@ -2,7 +2,7 @@ import Search from '../Search/Search';
 import styles from './styles.module.css';
 import { COMPLEXITY_RANGES, RATE_VALUES } from '../../constants/filters';
 import { getList } from '../../api/apiFilters';
-import { useFetchList } from '../../helpers/useFetchList';
+import { useFetchList } from '../../hooks/useFetchList';
 import FilterList from '../FilterList/FilterList';
 import {toggleInArray, toggleRange, toggleSingle} from '../../helpers/toggleFilters'
 

@@ -3,7 +3,7 @@ import styles from './styles.module.css';
 import QuestionItem from '../QuestionItem/QuestionItem';
 import Pagination from '../Pagination/Pagination';
 import Skeleton from '../Skeleton/Skeleton';
-import { useQuestions, PAGE_SIZE } from '../../helpers/useQuestions';
+import { useQuestions, PAGE_SIZE } from '../../hooks/useQuestions';
 
 const QuestionList = ({ filters, page, setPage }) => {
 
