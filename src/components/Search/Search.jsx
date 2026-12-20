@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import styles from './styles.module.css';
-import { useDebounce } from '../../helpers/useDebounce';
+import { useDebounce } from '../../hooks/useDebounce';
  
 const Search = ({keywords, setKeywords}) => {
     const [localValue, setLocalValue] = useState(keywords);
