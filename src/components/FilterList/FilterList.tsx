@@ -5,20 +5,20 @@ import { useState } from 'react';
 
 const VISIBLE_LIMIT = 5;
 
-interface FilterListProps<T> {
+interface FilterListProps<T, V = unknown> {
     title: string;
     items: T[];
     isLoading?: boolean;
     error?: unknown;
     onRetry?: () => void;
     getLabel?: (item: T) => string;
-    getValue?: (item: T) => unknown;
+    getValue?: (item: T) => V;
     isSelected: (item: T) => boolean;
-    onToggle: (value: any) => void;
+    onToggle: (value: V) => void;
     emptyText?: string;
 }
 
-const FilterList = <T,>({
+const FilterList = <T, V = unknown>({
     title,
     items,
     isLoading = false,
@@ -30,12 +30,12 @@ const FilterList = <T,>({
     },
     getValue = (item: T) => {
         const obj = item as Record<string, unknown>;
-        return obj.id ?? item;
-  },
+        return (obj.id ?? item) as V;
+    },
     isSelected,
     onToggle,
     emptyText = 'Нет данных'
-}: FilterListProps<T>) => {
+}: FilterListProps<T, V>) => {
     const [showAll, setShowAll] = useState(false);
 
     const visibleItems = showAll
@@ -77,7 +77,13 @@ const FilterList = <T,>({
                         {visibleItems.map((item, index) => {
                             const value = getValue(item);
                             const obj = item as Record<string, unknown>;
-                            const key = obj.id ?? obj.label ?? value ?? index;
+                            const key =
+                                typeof obj.id === 'string' ||
+                                typeof obj.id === 'number'
+                                    ? obj.id
+                                    : typeof obj.label === 'string'
+                                      ? obj.label
+                                      : index;
 
                             return (
                                 <button
