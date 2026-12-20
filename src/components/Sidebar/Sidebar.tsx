@@ -51,7 +51,7 @@ const Sidebar = ({filters, updateFilter}: SidebarProps) => {
                 setKeywords={value => updateFilter('keywords', () => value)}
             />
 
-            <FilterList<Specialization>
+            <FilterList<Specialization, number>
                 title='Специализация'
                 items={specializations}
                 isLoading={specLoading}
@@ -59,7 +59,7 @@ const Sidebar = ({filters, updateFilter}: SidebarProps) => {
                 onToggle={(id) => updateFilter('spec', prev => toggleSingle(prev, id))}
             />
 
-            <FilterList<Skill>
+            <FilterList<Skill, number>
                 title='Навыки'
                 items={skills}
                 isLoading={skillsLoading}
@@ -67,7 +67,7 @@ const Sidebar = ({filters, updateFilter}: SidebarProps) => {
                 onToggle={(id) => updateFilter('skills', prev => toggleInArray(prev, id))}
             />
 
-            <FilterList<ComplexityRange>
+            <FilterList<ComplexityRange, number[]>
                 title='Сложность'
                 items={COMPLEXITY_RANGES}
                 getLabel={range => range.label}
@@ -76,7 +76,7 @@ const Sidebar = ({filters, updateFilter}: SidebarProps) => {
                 onToggle={(values) => updateFilter('complexity', prev => toggleRange(prev, values))}
             />
 
-            <FilterList<number>
+            <FilterList<number, number>
                 title='Рейтинг'
                 items={RATE_VALUES}
                 // getLabel={String}

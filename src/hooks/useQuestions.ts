@@ -69,7 +69,7 @@ export const useQuestions = (filters: Filters, debounceSearch: string, page: num
       }
     };
 
-    fetchQuestions();
+    void fetchQuestions();
 
     return () => {
       controller.abort();

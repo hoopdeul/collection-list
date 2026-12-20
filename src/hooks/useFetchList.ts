@@ -1,10 +1,12 @@
 import { useEffect, useState, useCallback } from "react";
 
-interface ListResponce<T> {
+interface ListResponse<T> {
   data: T[];
 }
 
-export const useFetchList = <T>(fetchFn: () => Promise<ListResponce<T>>) => {
+type FetchList<T> = (signal: AbortSignal) => Promise<ListResponse<T>>;
+
+export const useFetchList = <T>(fetchFn: FetchList<T>) => {
   const [items, setItems] = useState<T[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<unknown>(null);
@@ -15,35 +17,33 @@ export const useFetchList = <T>(fetchFn: () => Promise<ListResponce<T>>) => {
   }, []);
 
   useEffect(() => {
-    let isActual = true;
+    const controller = new AbortController();
 
     const load = async () => {
       setIsLoading(true);
       setError(null);
 
       try {
-        const data = await fetchFn();
+        const response = await fetchFn(controller.signal);
 
-        if (!isActual) return;
-
-        setItems(data?.data ?? []);
+        setItems(response.data ?? []);
       } catch (error) {
-        if (!isActual) return;
+        if (controller.signal.aborted) return;
 
         console.error("Ошибка загрузки списка:", error);
         setError(error);
         setItems([]);
       } finally {
-        if (isActual) {
+        if (!controller.signal.aborted) {
           setIsLoading(false);
         }
       }
     };
 
-    load();
+    void load();
 
     return () => {
-      isActual = false;
+      controller.abort();
     };
   }, [fetchFn, retryCount]);
 

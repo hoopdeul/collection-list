@@ -36,7 +36,11 @@ const Pagination = ({
                         <span key={`dots-${index}`}>...</span>
                     ) : (
                         <button
-                            onClick={() => handlePageClick(page)}
+                            onClick={() => {
+                                if (typeof page === 'number') {
+                                    handlePageClick(page);
+                                }
+                            }}
                             disabled={page === currentPage}
                             key={page}
                         >

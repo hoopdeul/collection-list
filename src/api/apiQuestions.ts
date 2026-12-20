@@ -23,15 +23,11 @@ export const getQuestions = async (page = 1, limit = 10, filters: QuestionParams
 };
 
 export const getQuestionById = async (id: number, signal?: AbortSignal): Promise<Question> => {
-  try {
     const response = await axios.get<Question>(`${BASE_URL}questions/public-questions/${id}`, {
       headers: { accept: "application/json" },
       signal
     });
 
     return response.data;
-  } catch (error) {
-    console.error("Ошибка получения вопроса:", error);
-    throw error;
-  }
+
 };

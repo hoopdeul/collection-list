@@ -9,7 +9,7 @@ export interface QuestionParams {
   titleOrDescription?: string;
 }
 
-export const buildQuestionParams = (filters: Pick<Filters, "spec" | "skills" | "complexity" | "rate">, search: string) => ({
+export const buildQuestionParams = (filters: Pick<Filters, "spec" | "skills" | "complexity" | "rate">, search: string): QuestionParams => ({
   ...(filters.spec != null && { specializationId: filters.spec }),
   ...(filters.skills.length > 0 && {
     skills: filters.skills.join(","),

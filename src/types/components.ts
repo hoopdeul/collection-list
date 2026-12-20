@@ -9,22 +9,35 @@ export interface Filters {
 export interface Question {
   id: number;
   title: string;
-  description?: string;
-  shortAnswer?: string;
-  longAnswer?: string;
-  complexity?: number;
-  rate?: number;
+  slug: string;
+  description: string;
+  code: string | null;
+  imageSrc: string | null;
+  keywords: string[];
+
+  shortAnswer: string | null;
+  longAnswer: string | null;
+
+  status: string;
+  rate: number;
+  complexity: number;
+
+  createdById: string | null;
+  updatedById: string | null;
+
   questionSpecializations: QuestionSpecialization[];
   questionSkills: QuestionSkill[];
   questionTopics: QuestionTopic[];
-  keywords: string[];
+
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface QuestionSkill {
   id: number;
   title: string;
   description: string;
-  imageSrc: string;
+  imageSrc: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -33,20 +46,20 @@ export interface QuestionTopic {
   id: number;
   title: string;
   description: string;
-  imageSrc: string;
+  imageSrc: string | null;
   createdAt: string;
   updatedAt: string;
 }
 
 export interface QuestionSpecialization {
-  ownerId: string;
+  id: number;
+  ownerId: string | null;
   archivedAt: string | null;
   skillIds: number[];
-  id: number;
   title: string;
   slug: string;
   description: string;
-  imageSrc: string;
+  imageSrc: string | null;
   createdAt: string;
   updatedAt: string;
 }

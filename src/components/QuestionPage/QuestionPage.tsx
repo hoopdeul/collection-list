@@ -45,7 +45,7 @@ const QuestionPage = () => {
             }
         };
 
-        load();
+        void load();
 
         return () => {
             isActual = false;
@@ -74,7 +74,7 @@ const QuestionPage = () => {
     return (
         <div className={styles.page}>
 
-            <button onClick={() => navigate(-1)} className={styles.backButton}>
+            <button onClick={() => void navigate(-1)} className={styles.backButton}>
                 ← Назад к вопросам
             </button>
 
