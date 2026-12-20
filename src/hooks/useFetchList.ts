@@ -1,9 +1,13 @@
 import { useEffect, useState, useCallback } from "react";
 
-export const useFetchList = (fetchFn) => {
-  const [items, setItems] = useState([]);
+interface ListResponce<T> {
+  data: T[];
+}
+
+export const useFetchList = <T>(fetchFn: () => Promise<ListResponce<T>>) => {
+  const [items, setItems] = useState<T[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<unknown>(null);
   const [retryCount, setRetryCount] = useState(0);
 
   const retry = useCallback(() => {

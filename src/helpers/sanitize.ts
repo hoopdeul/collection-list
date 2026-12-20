@@ -27,7 +27,7 @@ const ALLOWED_TAGS = [
 
 const ALLOWED_ATTR = ["href", "title"];
 
-export const sanitizeHtml = (html) =>
+export const sanitizeHtml = (html: string | null | undefined): string =>
   DOMPurify.sanitize(html || "", {
     ALLOWED_TAGS,
     ALLOWED_ATTR,

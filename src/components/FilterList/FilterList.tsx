@@ -5,18 +5,37 @@ import { useState } from 'react';
 
 const VISIBLE_LIMIT = 5;
 
-const FilterList = ({
+interface FilterListProps<T> {
+    title: string;
+    items: T[];
+    isLoading?: boolean;
+    error?: unknown;
+    onRetry?: () => void;
+    getLabel?: (item: T) => string;
+    getValue?: (item: T) => unknown;
+    isSelected: (item: T) => boolean;
+    onToggle: (value: any) => void;
+    emptyText?: string;
+}
+
+const FilterList = <T,>({
     title,
     items,
     isLoading = false,
     error = null,
     onRetry,
-    getLabel = (item) => item.title ?? item.label ?? String(item),
-    getValue = (item) => item.id ?? item,
+    getLabel = (item: T) => {
+        const obj = item as Record<string, unknown>;
+        return (obj.title as string) ?? (obj.label as string) ?? String(item);
+    },
+    getValue = (item: T) => {
+        const obj = item as Record<string, unknown>;
+        return obj.id ?? item;
+  },
     isSelected,
     onToggle,
     emptyText = 'Нет данных'
-}) => {
+}: FilterListProps<T>) => {
     const [showAll, setShowAll] = useState(false);
 
     const visibleItems = showAll
@@ -55,12 +74,14 @@ const FilterList = ({
                     <div
                         className={`${styles.complexity} ${showAll ? styles.expanded : ''}`}
                     >
-                        {visibleItems.map(item => {
+                        {visibleItems.map((item, index) => {
                             const value = getValue(item);
+                            const obj = item as Record<string, unknown>;
+                            const key = obj.id ?? obj.label ?? value ?? index;
 
                             return (
                                 <button
-                                    key={item.id ?? item.label ?? item}
+                                    key={String(key)}
                                     type='button'
                                     onClick={() => onToggle(value)}
                                     className={`${styles.button} ${

@@ -1,4 +1,6 @@
-export const emptyFilters = {
+import { Filters } from "../types/components";
+
+export const emptyFilters: Filters = {
   spec: null,
   skills: [],
   complexity: [],
@@ -6,7 +8,7 @@ export const emptyFilters = {
   keywords: ""
 };
 
-const parseNumberArray = (value) => {
+const parseNumberArray = (value: string | null): number[] => {
   if (!value) return [];
   return value
     .split(",")
@@ -14,13 +16,13 @@ const parseNumberArray = (value) => {
     .filter((v) => Number.isFinite(v));
 };
 
-const parseNumber = (value) => {
+const parseNumber = (value: string | null): number | null => {
   if (value === null || value === undefined || value === "") return null;
   const n = Number(value);
   return Number.isFinite(n) ? n : null;
 };
 
-export const parseFilters = (searchParams) => ({
+export const parseFilters = (searchParams: URLSearchParams): Filters => ({
   spec: parseNumber(searchParams.get("specializationId")),
   skills: parseNumberArray(searchParams.get("skills")),
   complexity: parseNumberArray(searchParams.get("complexity")),
@@ -28,13 +30,13 @@ export const parseFilters = (searchParams) => ({
   keywords: searchParams.get("titleOrDescription") ?? ""
 });
 
-export const parsePage = (searchParams) => {
+export const parsePage = (searchParams: URLSearchParams): number => {
   const page = parseNumber(searchParams.get("page"));
   return page != null && page >= 1 ? page : 1;
 };
 
-export const serializeFilters = (filters) => {
-  const next = {};
+export const serializeFilters = (filters: Filters): Record<string, string> => {
+  const next: Record<string, string> = {};
 
   if (filters.spec != null) {
     next.specializationId = String(filters.spec);

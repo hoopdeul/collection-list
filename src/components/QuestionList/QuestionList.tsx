@@ -4,14 +4,20 @@ import QuestionItem from '../QuestionItem/QuestionItem';
 import Pagination from '../Pagination/Pagination';
 import Skeleton from '../Skeleton/Skeleton';
 import { useQuestions, PAGE_SIZE } from '../../hooks/useQuestions';
+import { Filters } from '../../types/components';
 
-const QuestionList = ({ filters, page, setPage }) => {
+interface QuestionListProps {
+    filters: Filters;
+    page: number;
+    setPage: (page: number) => void;
+}
+
+const QuestionList = ({ filters, page, setPage }: QuestionListProps) => {
 
     const {
         questions,
         isLoading,
         error,
-        retry,
         totalPages,
         goToNextPage,
         goToPrevPage,
@@ -39,10 +45,6 @@ const QuestionList = ({ filters, page, setPage }) => {
             ) : error ? (
                 <div>
                     <p>Не удалось загрузить вопросы. Проверьте подключение к интернету и попробуйте ещё раз.</p>
-
-                    <button type="button" onClick={retry}>
-                        Повторить загрузку
-                    </button>
                 </div>
             ) : questions.length === 0 ? (
                 <p>Вопросы не найдены.</p>

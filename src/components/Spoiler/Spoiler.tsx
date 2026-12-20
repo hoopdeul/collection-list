@@ -1,8 +1,13 @@
+import { Question } from '../../types/components';
 import AnswerContent from '../AnswerContent/AnswerContent';
 import styles from './styles.module.css';
 import { Link } from 'react-router';
 
-const Spoiler = ({ isOpen, question }) => {
+interface SpoilerProps {
+    isOpen: boolean;
+    question: Question
+}
+const Spoiler = ({ isOpen, question }: SpoilerProps) => {
 
     return (
         <div className={`${styles.spoilerBody} ${isOpen ? styles.spoilerOpen  : ''}`}>

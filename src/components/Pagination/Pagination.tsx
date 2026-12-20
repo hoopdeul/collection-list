@@ -4,13 +4,21 @@ import preBtn from '../../images/previousBtn.png';
 import nextBtn from '../../images/nextBtn.png';
 import { getPages } from '../../helpers/getPages';
 
+interface PaginationProps {
+    totalPages: number;
+    currentPage: number;
+    handleNextPage: () => void;
+    handlePageClick: (page: number) => void;
+    handlePrevPage: () => void;
+}
+
 const Pagination = ({
     totalPages,
     handleNextPage,
     handlePageClick,
     handlePrevPage,
     currentPage
-}) => {
+}: PaginationProps) => {
 
     return (
         <div className={styles.pagination}>

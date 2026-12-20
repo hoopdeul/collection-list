@@ -1,6 +1,10 @@
 import styles from './styles.module.css';
 
-const Skeleton = ({type}) => {
+interface SkeletonProps {
+    type: "title" | "question" | "filter" | "pagination";
+}
+
+const Skeleton = ({type}: SkeletonProps) => {
     
     return (
         <div className={`${styles[type]}`}>

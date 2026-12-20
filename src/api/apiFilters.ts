@@ -2,9 +2,13 @@ import axios from "axios";
 
 const BASE_URL = import.meta.env.VITE_BASE_API_URL;
 
-export const getList = async (endpoint) => {
+interface ListResponce<T> {
+  data: T[];
+}
+
+export const getList = async <T = unknown>(endpoint: string): Promise<ListResponce<T>> => {
   try {
-    const res = await axios.get(`${BASE_URL}${endpoint}`, {
+    const res = await axios.get<ListResponce<T>>(`${BASE_URL}${endpoint}`, {
       params: {
         page: 1,
         limit: 100

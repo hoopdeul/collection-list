@@ -2,8 +2,12 @@ import styles from './styles.module.css';
 import chevrone from '../../images/chevrone.png'
 import { useState } from 'react';
 import Spoiler from '../Spoiler/Spoiler';
+import { Question } from '../../types/components';
 
-const QuestionItem = ({question}) => {
+interface QuestionItemProps {
+    question: Question
+}
+const QuestionItem = ({question}: QuestionItemProps) => {
     const [isOpen, setIsOpen] = useState(false);
     return (
             <li 

@@ -1,4 +1,15 @@
-export const buildQuestionParams = (filters, search) => ({
+import { Filters } from "../types/components";
+
+export interface QuestionParams {
+  specializationId?: number;
+  skills?: string;
+  skillFilterMode?: "ANY";
+  complexity?: string;
+  rate?: string;
+  titleOrDescription?: string;
+}
+
+export const buildQuestionParams = (filters: Pick<Filters, "spec" | "skills" | "complexity" | "rate">, search: string) => ({
   ...(filters.spec != null && { specializationId: filters.spec }),
   ...(filters.skills.length > 0 && {
     skills: filters.skills.join(","),

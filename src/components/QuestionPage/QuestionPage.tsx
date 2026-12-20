@@ -5,16 +5,22 @@ import Skeleton from '../../components/Skeleton/Skeleton';
 import styles from './styles.module.css';
 import image101 from '../../images/image101.png'
 import AnswerContent from '../AnswerContent/AnswerContent';
+import { Question } from '../../types/components';
+
+interface LocationState {
+    question?: Question;
+}
 
 const QuestionPage = () => {
-    const { id } = useParams();
+    const { id } = useParams<{id: string}>();
     const location = useLocation();
+    const state = location.state as LocationState | null;
     
-    const initialQuestion = location.state?.question ?? null;
+    const initialQuestion = state?.question ?? null;
 
-    const [question, setQuestion] = useState(initialQuestion);
+    const [question, setQuestion] = useState<Question | null>(initialQuestion);
     const [isLoading, setIsLoading] = useState(!initialQuestion);
-    const [error, setError] = useState(null);
+    const [error, setError] = useState<unknown>(null);
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -27,10 +33,10 @@ const QuestionPage = () => {
             setError(null);
 
             try {
-                const data = await getQuestionById(id, controller.signal);
+                const data = await getQuestionById(Number(id), controller.signal);
                 if (isActual) setQuestion(data);
             } catch (err) {
-                if (err?.name === 'CanceledError' || err?.code === 'ERR_CANCELED') {
+                if (err instanceof Error && err.name === "CanceledError") {
                     return;
                 }
                 if (isActual) setError(err);

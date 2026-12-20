@@ -1,7 +1,12 @@
 import { sanitizeHtml } from'../../helpers/sanitize';
 import styles from './styles.module.css';
 
-const AnswerContent = ({ html, className = '' }) => {
+interface AnswerProps {
+    html?: string | null;
+    className?: string;
+}
+
+const AnswerContent = ({ html, className = '' }: AnswerProps) => {
     if (!html) return null;
 
     return (
