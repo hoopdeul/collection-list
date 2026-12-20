@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
+import { getTotalPages, getNextPage, getPrevPage, clampPage } from "../helpers/pagination";
 import { getQuestions } from "../api/apiQuestions";
 import { buildQuestionParams } from "../helpers/buildQuestionParams";
-import { getTotalPages, getNextPage, getPrevPage, clampPage } from "../helpers/pagination";
+import { Filters, Question } from "../types/components";
 
 export const PAGE_SIZE = 10;
 
-export const useQuestions = (filters, debounceSearch, page, setPage) => {
-  const [questions, setQuestions] = useState([]);
+export const useQuestions = (filters: Filters, debounceSearch: string, page: number, setPage: (page: number) => void) => {
+  const [questions, setQuestions] = useState<Question[]>([]);
   const [totalPages, setTotalPages] = useState(1);
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [retryCount, setRetryCount] = useState(0);
+  const [error, setError] = useState<unknown>(null);
 
   const { spec, skills, complexity, rate } = filters;
 
@@ -56,7 +56,7 @@ export const useQuestions = (filters, debounceSearch, page, setPage) => {
 
         setQuestions(data.data);
       } catch (error) {
-        if (error.code === "ERR_CANCELED") return;
+        if (error instanceof Error && error.name === "CanceledError") return;
 
         if (controller.signal.aborted) return;
         console.error("Ошибка загрузки вопросов:", error);
@@ -74,23 +74,18 @@ export const useQuestions = (filters, debounceSearch, page, setPage) => {
     return () => {
       controller.abort();
     };
-  }, [page, spec, skillsKey, complexityKey, rateKey, debounceSearch, retryCount, setPage]);
-
-  const retry = () => {
-    setRetryCount((prev) => prev + 1);
-  };
+  }, [page, spec, skillsKey, complexityKey, rateKey, debounceSearch, setPage]);
 
   const goToNextPage = () => setPage(getNextPage(page, totalPages));
 
   const goToPrevPage = () => setPage(getPrevPage(page));
 
-  const goToPage = (nextPage) => setPage(clampPage(nextPage, totalPages));
+  const goToPage = (nextPage: number) => setPage(clampPage(nextPage, totalPages));
 
   return {
     questions,
     isLoading,
     error,
-    retry,
     totalPages,
     goToNextPage,
     goToPrevPage,

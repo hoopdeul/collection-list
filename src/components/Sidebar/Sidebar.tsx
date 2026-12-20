@@ -5,11 +5,41 @@ import { getList } from '../../api/apiFilters';
 import { useFetchList } from '../../hooks/useFetchList';
 import FilterList from '../FilterList/FilterList';
 import {toggleInArray, toggleRange, toggleSingle} from '../../helpers/toggleFilters'
+import { Filters } from '../../types/components';
 
-const fetchSpecializations = () => getList('specializations');
-const fetchSkills = () => getList('skills');
+interface Specialization {
+    id: number;
+    title: string;
+}
 
-const Sidebar = ({filters, updateFilter}) => {
+interface Skill {
+    id: number;
+    title: string;
+}
+
+interface ComplexityRange {
+    label: string;
+    values: number[];
+}
+
+type FilterKey = keyof Filters;
+
+type FilterUpdater<K extends FilterKey> = (prev: Filters[K]) => Filters[K];
+
+type UpdateFilter = <K extends FilterKey>(
+    key: K,
+    updater: FilterUpdater<K>
+) => void;
+
+interface SidebarProps {
+    filters: Filters;
+    updateFilter: UpdateFilter;
+}
+
+const fetchSpecializations = () => getList<Specialization>('specializations');
+const fetchSkills = () => getList<Skill>('skills');
+
+const Sidebar = ({filters, updateFilter}: SidebarProps) => {
 
     const {items: specializations, isLoading: specLoading} = useFetchList(fetchSpecializations);
     const {items: skills, isLoading: skillsLoading} = useFetchList(fetchSkills);
@@ -18,10 +48,10 @@ const Sidebar = ({filters, updateFilter}) => {
         <div className={styles.sidebar}>
             <Search 
                 keywords={filters.keywords}
-                setKeywords={value => updateFilter('keywords', value)}
+                setKeywords={value => updateFilter('keywords', () => value)}
             />
 
-            <FilterList
+            <FilterList<Specialization>
                 title='Специализация'
                 items={specializations}
                 isLoading={specLoading}
@@ -29,7 +59,7 @@ const Sidebar = ({filters, updateFilter}) => {
                 onToggle={(id) => updateFilter('spec', prev => toggleSingle(prev, id))}
             />
 
-            <FilterList
+            <FilterList<Skill>
                 title='Навыки'
                 items={skills}
                 isLoading={skillsLoading}
@@ -37,7 +67,7 @@ const Sidebar = ({filters, updateFilter}) => {
                 onToggle={(id) => updateFilter('skills', prev => toggleInArray(prev, id))}
             />
 
-            <FilterList
+            <FilterList<ComplexityRange>
                 title='Сложность'
                 items={COMPLEXITY_RANGES}
                 getLabel={range => range.label}
@@ -46,7 +76,7 @@ const Sidebar = ({filters, updateFilter}) => {
                 onToggle={(values) => updateFilter('complexity', prev => toggleRange(prev, values))}
             />
 
-            <FilterList
+            <FilterList<number>
                 title='Рейтинг'
                 items={RATE_VALUES}
                 // getLabel={String}

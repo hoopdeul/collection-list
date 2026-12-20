@@ -1,4 +1,4 @@
-export const getPages = (totalPages, currentPage) => {
+export const getPages = (totalPages: number, currentPage: number) => {
   const pages = [];
 
   if (totalPages <= 10) {

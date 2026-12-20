@@ -4,13 +4,18 @@ import Sidebar from '../Sidebar/Sidebar';
 import styles from './styles.module.css';
 import { parseFilters, parsePage, serializeFilters } from '../../helpers/urlFilters';
 import { useCallback, useMemo } from 'react';
+import { Filters } from '../../types/components';
+
+type FilterKey = keyof Filters;
+
+type FilterUpdater<K extends FilterKey> = (prev: Filters[K]) => Filters[K];
 
 const Main = () => {
     const [searchParams, setSearchParams] = useSearchParams();
     const filters = useMemo(() => parseFilters(searchParams), [searchParams]);
     const page = useMemo(() => parsePage(searchParams), [searchParams]);
 
-    const updateFilter = useCallback((key, updater) => {
+    const updateFilter = useCallback(<K extends FilterKey>(key: K, updater: FilterUpdater<K>) => {
         setSearchParams(prev => {
             const prevFilters = parseFilters(prev);
             const prevValue = prevFilters[key];
@@ -25,7 +30,7 @@ const Main = () => {
         }, { replace: true });
     }, [setSearchParams]);
 
-    const setPage = useCallback((nextPage) => {
+    const setPage = useCallback((nextPage: number) => {
         setSearchParams(prev => {
             const next = new URLSearchParams(prev);
 

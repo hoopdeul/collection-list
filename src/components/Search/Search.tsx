@@ -1,8 +1,13 @@
 import { useEffect, useState } from 'react';
 import styles from './styles.module.css';
 import { useDebounce } from '../../hooks/useDebounce';
- 
-const Search = ({keywords, setKeywords}) => {
+
+interface SearchProps {
+    keywords: string;
+    setKeywords: (value: string) => void;
+}
+
+const Search = ({keywords, setKeywords}: SearchProps) => {
     const [localValue, setLocalValue] = useState(keywords);
     const [prevKeywords, setPrevKeywords] = useState(keywords);
     if (keywords !== prevKeywords) {
