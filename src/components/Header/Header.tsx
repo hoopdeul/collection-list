@@ -7,8 +7,8 @@ const Header = () => {
                 <img src={logo} alt='Логотип'/>
 
                 <nav className={styles.nav}>
-                    <a href='#'>База вопросов</a>
-                    <a href='#'>Тренажер</a>
+                    <a href='/questions'>База вопросов</a>
+                    <a href='/collections'>Коллекции</a>
                     <a href='#'>Материалы</a>
                     <a href='#'>Навыки (hh)</a>
                 </nav>

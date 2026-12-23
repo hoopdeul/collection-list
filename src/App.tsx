@@ -3,6 +3,7 @@ import { Footer } from "./components/Footer/Footer"
 import Header from "./components/Header/Header"
 import Main from "./components/Main/Main"
 import { QuestionPage } from "./components/QuestionPage/QuestionPage"
+import CollectionsPage from "./components/CollectionPage/CollectionPage"
 
 function App() {
   return (
@@ -19,6 +20,11 @@ function App() {
         <Route
           path="/questions/:id"
           element={<QuestionPage />}
+        />
+
+        <Route
+          path="/collections"
+          element={<CollectionsPage />}
         />
 
         <Route 

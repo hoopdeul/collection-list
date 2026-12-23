@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, useLocation, Link, useNavigate } from 'react-router';
 import { getQuestionById } from '../../api/apiQuestions';
-import Skeleton from '../../components/Skeleton/Skeleton';
+import Skeleton from '../Skeleton/Skeleton';
 import styles from './styles.module.css';
 import image101 from '../../images/image101.png'
 import AnswerContent from '../AnswerContent/AnswerContent';

@@ -63,3 +63,13 @@ export interface QuestionSpecialization {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface Collection {
+  id: number;
+  title: string;
+  description: string;
+  imageSrc: string;
+  keywords: string[];
+  questionsCount: 1;
+  specializations: object[];
+}
