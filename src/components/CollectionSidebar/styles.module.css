@@ -1,0 +1,149 @@
+.page {
+    max-width: 1216px;
+    margin: 0px auto;
+    padding-top: 20px;
+    padding-bottom: 120px;
+}
+
+.backButton {
+    margin-bottom: 24px;
+    color: #6a0bff;
+    font-size: 14px;
+    border: 0;
+    background-color: #f4f4f4;
+    cursor: pointer;
+}
+
+.layout {
+    width: 100%;
+    max-width: 1216px;
+    margin: 0px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.content {
+    width: 804px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+
+.questionCard {
+    width: 804px;
+    background-color: #ffffff;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0px 4px 10px 0px #6A63761A;
+    display: flex;
+    gap: 10px;
+}
+
+.questionImage {
+    width: 160px;
+    height: 160px;
+    border-radius: 12px;
+}
+
+.questionHeader {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.questionTitle {
+    font-size: 24px;
+}
+
+.questionDescription {
+    font-size: 16px;
+}
+
+
+.answerCard {
+    width: 804px;
+    background-color: #ffffff;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0px 4px 10px 0px #6A63761A;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sectionTitle {
+    font-size: 24px;
+}
+
+.sidebar {
+    width: 392px;
+    background-color: #ffffff;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0px 4px 10px 0px #6A63761A;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.sidebarSection {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebarSectionTitle {
+    color: #474747;
+    font-size: 16px;
+}
+
+.levelStats {
+    display: flex;
+    gap: 24px;
+}
+
+.levelStats p {
+    background-color: #f8f8f8;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 120%;
+    color: #303030;
+}
+
+.statBadge {
+    background-color: #6a0bff;
+    border-radius: 4px;
+    padding: 2px 4px;
+    color: #ffffff;
+    margin-left: 12px;
+    font-weight: 600;
+}
+
+.tagList {
+    display: flex;
+    column-gap: 14px;
+    row-gap: 0px;
+    flex-wrap: wrap;
+}
+
+.skillTag {
+    padding: 6px 12px;
+    border: 1px solid #6a0bff;
+    border-radius: 12px;
+    background-color: #ffffff;
+    font-size: 16px;
+    color: #303030;
+    min-height: 42px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+}
+
+.keywordTag {
+    color: #6a0bff;
+}
