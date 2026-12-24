@@ -1,10 +1,10 @@
 
 import styles from './styles.module.css';
 import QuestionItem from '../QuestionItem/QuestionItem';
-import Pagination from '../Pagination/Pagination';
-import Skeleton from '../Skeleton/Skeleton';
-import { useQuestions, PAGE_SIZE } from '../../hooks/useQuestions';
-import { Filters } from '../../types/components';
+import Pagination from '../../common/Pagination/Pagination';
+import Skeleton from '../../common/Skeleton/Skeleton';
+import { useQuestions, PAGE_SIZE } from '../../../hooks/useQuestions';
+import { Filters } from '../../../types/components';
 
 interface QuestionListProps {
     filters: Filters;

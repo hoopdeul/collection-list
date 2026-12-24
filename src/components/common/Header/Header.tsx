@@ -1,5 +1,5 @@
 import styles from './styles.module.css'
-import logo from '../../images/logo.png'
+import logo from '../../../images/logo.png'
 const Header = () => {
     return (
         <header className={styles.header}>

@@ -1,12 +1,12 @@
 
 import CollectionCard from "../CollectionCard/CollectionCard";
-import Pagination from "../Pagination/Pagination";
-import Skeleton from "../Skeleton/Skeleton";
-import { CollectionFilters } from "../../types/collections";
+import Pagination from "../../common/Pagination/Pagination";
+import Skeleton from "../../common/Skeleton/Skeleton";
+import { CollectionFilters } from "../../../types/collections";
 import {
     useCollections,
     COLLECTIONS_PAGE_SIZE
-} from "../../hooks/useCollections";
+} from "../../../hooks/useCollections";
 import styles from "./styles.module.css";
 
 interface CollectionListProps {

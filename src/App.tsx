@@ -1,9 +1,9 @@
 import { Navigate, Route, Routes } from "react-router"
-import { Footer } from "./components/Footer/Footer"
-import Header from "./components/Header/Header"
-import Main from "./components/Main/Main"
-import { QuestionPage } from "./components/QuestionPage/QuestionPage"
-import CollectionsPage from "./components/CollectionPage/CollectionPage"
+import { Footer } from "./components/common/Footer/Footer"
+import Header from "./components/common/Header/Header"
+import Main from "./components/questions/Main/Main"
+import { QuestionPage } from "./components/questions/QuestionPage/QuestionPage"
+import CollectionsPage from "./components/collections/CollectionPage/CollectionPage"
 
 function App() {
   return (

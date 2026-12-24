@@ -1,8 +1,8 @@
 import styles from './styles.module.css';
-import chevrone from '../../images/chevrone.png'
+import chevrone from '../../../images/chevrone.png'
 import { useState } from 'react';
-import Spoiler from '../Spoiler/Spoiler';
-import { Question } from '../../types/components';
+import Spoiler from '../../common/Spoiler/Spoiler';
+import { Question } from '../../../types/components';
 
 interface QuestionItemProps {
     question: Question

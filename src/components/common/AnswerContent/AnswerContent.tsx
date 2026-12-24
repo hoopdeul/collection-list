@@ -1,4 +1,4 @@
-import { sanitizeHtml } from'../../helpers/sanitize';
+import { sanitizeHtml } from'../../../helpers/sanitize';
 import styles from './styles.module.css';
 
 interface AnswerProps {
