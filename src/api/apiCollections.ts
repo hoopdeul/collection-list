@@ -13,16 +13,20 @@ interface CollectionsResponse {
 const BASE_URL = import.meta.env.VITE_BASE_API_URL;
 
 export const getCollections = async (
-    params: CollectionParams,
+    page = 1,
+    limit = 10,
+    filters: CollectionParams = {},
     signal?: AbortSignal
 ): Promise<CollectionsResponse> => {
     const response = await axios.get<CollectionsResponse>(
         `${BASE_URL}collections/public`,
         {
-            params,
-            paramsSerializer: {
-                indexes: null
+            params: {
+                page,
+                limit,
+                ...filters
             },
+            paramsSerializer: { indexes: null },
             signal
         }
     );
