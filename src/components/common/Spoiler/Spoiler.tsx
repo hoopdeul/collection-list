@@ -1,4 +1,4 @@
-import { Question } from '../../types/components';
+import { Question } from '../../../types/components';
 import AnswerContent from '../AnswerContent/AnswerContent';
 import styles from './styles.module.css';
 import { Link } from 'react-router';

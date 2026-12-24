@@ -4,9 +4,9 @@ import {
     parseCollectionFilters,
     parseCollectionPage,
     serializeCollectionFilters
-} from "../../helpers/collectionUrlFiters";
-import { useUrlFilters } from "../../hooks/useUrlFilters";
-import { CollectionFilters } from "../../types/collections";
+} from "../../../helpers/collectionUrlFiters";
+import { useUrlFilters } from "../../../hooks/useUrlFilters";
+import { CollectionFilters } from "../../../types/collections";
 import styles from "./styles.module.css";
 
 const CollectionsPage = () => {

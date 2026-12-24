@@ -5,9 +5,9 @@ import {
     parseFilters,
     parsePage,
     serializeFilters
-} from "../../helpers/urlFilters";
-import { useUrlFilters } from "../../hooks/useUrlFilters";
-import { Filters } from "../../types/components";
+} from "../../../helpers/urlFilters";
+import { useUrlFilters } from "../../../hooks/useUrlFilters";
+import { Filters } from "../../../types/components";
 
 const Main = () => {
     const { filters, page, updateFilter, setPage } = useUrlFilters<Filters>({

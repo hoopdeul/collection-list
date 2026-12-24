@@ -1,11 +1,11 @@
-import Search from '../Search/Search';
+import Search from '../../common/Search/Search';
 import styles from './styles.module.css';
-import { COMPLEXITY_RANGES, RATE_VALUES } from '../../constants/filters';
-import { getList } from '../../api/apiFilters';
-import { useFetchList } from '../../hooks/useFetchList';
-import FilterList from '../FilterList/FilterList';
-import {toggleInArray, toggleRange, toggleSingle} from '../../helpers/toggleFilters'
-import { Filters } from '../../types/components';
+import { COMPLEXITY_RANGES, RATE_VALUES } from '../../../constants/filters';
+import { getList } from '../../../api/apiFilters';
+import { useFetchList } from '../../../hooks/useFetchList';
+import FilterList from '../../common/FilterList/FilterList';
+import {toggleInArray, toggleRange, toggleSingle} from '../../../helpers/toggleFilters'
+import { Filters } from '../../../types/components';
 
 interface Specialization {
     id: number;

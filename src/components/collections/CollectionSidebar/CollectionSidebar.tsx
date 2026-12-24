@@ -1,11 +1,11 @@
 
-import { CollectionFilters } from "../../types/collections";
-import { toggleInArray } from "../../helpers/toggleFilters";
-import { useFetchList } from "../../hooks/useFetchList";
-import { getList } from "../../api/apiFilters";
+import { CollectionFilters } from "../../../types/collections";
+import { toggleInArray } from "../../../helpers/toggleFilters";
+import { useFetchList } from "../../../hooks/useFetchList";
+import { getList } from "../../../api/apiFilters";
 
-import FilterList from "../FilterList/FilterList";
-import Search from "../Search/Search";
+import FilterList from "../../common/FilterList/FilterList";
+import Search from "../../common/Search/Search";
 
 import styles from "./styles.module.css";
 

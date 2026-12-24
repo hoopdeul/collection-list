@@ -1,8 +1,8 @@
 
 import styles from './styles.module.css';
-import preBtn from '../../images/previousBtn.png';
-import nextBtn from '../../images/nextBtn.png';
-import { getPages } from '../../helpers/getPages';
+import preBtn from '../../../images/previousBtn.png';
+import nextBtn from '../../../images/nextBtn.png';
+import { getPages } from '../../../helpers/getPages';
 
 interface PaginationProps {
     totalPages: number;

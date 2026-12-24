@@ -1,5 +1,5 @@
 
-import { Collection } from "../../types/collections";
+import { Collection } from "../../../types/collections";
 import styles from "./styles.module.css";
 
 interface CollectionCardProps {

@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useParams, useLocation, Link, useNavigate } from 'react-router';
-import { getQuestionById } from '../../api/apiQuestions';
-import Skeleton from '../Skeleton/Skeleton';
+import { getQuestionById } from '../../../api/apiQuestions';
+import Skeleton from '../../common/Skeleton/Skeleton';
 import styles from './styles.module.css';
-import image101 from '../../images/image101.png'
-import AnswerContent from '../AnswerContent/AnswerContent';
-import { Question } from '../../types/components';
+import image101 from '../../../images/image101.png'
+import AnswerContent from '../../common/AnswerContent/AnswerContent';
+import { Question } from '../../../types/components';
 
 interface LocationState {
     question?: Question;
