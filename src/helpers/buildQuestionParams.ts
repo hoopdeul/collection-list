@@ -7,9 +7,10 @@ export interface QuestionParams {
   complexity?: string;
   rate?: string;
   titleOrDescription?: string;
+  collection?: number;
 }
 
-export const buildQuestionParams = (filters: Pick<Filters, "spec" | "skills" | "complexity" | "rate">, search: string): QuestionParams => ({
+export const buildQuestionParams = (filters: Pick<Filters, "spec" | "skills" | "complexity" | "rate">, search: string, collection?: number): QuestionParams => ({
   ...(filters.spec != null && { specializationId: filters.spec }),
   ...(filters.skills.length > 0 && {
     skills: filters.skills.join(","),
@@ -23,5 +24,8 @@ export const buildQuestionParams = (filters: Pick<Filters, "spec" | "skills" | "
   }),
   ...(search.trim().length > 0 && {
     titleOrDescription: search.trim()
+  }),
+  ...(collection != null && {
+    collection
   })
 });

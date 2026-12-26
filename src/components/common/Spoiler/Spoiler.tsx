@@ -36,7 +36,6 @@ const Spoiler = ({ isOpen, question }: SpoilerProps) => {
                 to={`/questions/${question.id}`}
                 state={{question}}
                 className={styles.detailsLink}
-                onClick={(e) => e.stopPropagation()}
             >
                 Подробнее →
             </Link>

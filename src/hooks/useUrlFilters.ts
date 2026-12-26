@@ -11,7 +11,6 @@ export interface UrlFiltersConfig<F> {
     parseFilters: (params: URLSearchParams) => F;
     serializeFilters: (filters: F) => Record<string, string>;
     parsePage: (params: URLSearchParams) => number;
-    /** Сбрасывать ли страницу при изменении фильтров. По умолчанию true. */
     resetPageOnFilterChange?: boolean;
 }
 

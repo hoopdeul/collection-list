@@ -10,7 +10,8 @@ export const useQuestions = (
     filters: Filters,
     debounceSearch: string,
     page: number,
-    setPage: (page: number) => void
+    setPage: (page: number) => void,
+    collectionId?: number
 ) => {
     const { spec, skills, complexity, rate } = filters;
 
@@ -34,9 +35,10 @@ export const useQuestions = (
                         ? rateKey.split(",").map(Number)
                         : []
                 },
-                debounceSearch
+                debounceSearch,
+                collectionId
             ),
-        [spec, skillsKey, complexityKey, rateKey, debounceSearch]
+        [spec, skillsKey, complexityKey, rateKey, debounceSearch, collectionId]
     );
 
     const { items, ...rest } = usePaginatedFetch<Question, typeof params>({
