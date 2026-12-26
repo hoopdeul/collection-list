@@ -19,9 +19,10 @@ export const useCollections = (
                 specializations: specializationsKey
                     ? specializationsKey.split(",").map(Number)
                     : [],
-                search: filters.search
+                search: filters.search,
+                isFree: filters.isFree
             }),
-        [specializationsKey, filters.search]
+        [specializationsKey, filters.search, filters.isFree]
     );
 
     const { items, ...rest } = usePaginatedFetch<Collection, typeof params>({

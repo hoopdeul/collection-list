@@ -13,5 +13,9 @@ export const buildCollectionParams = (
 
     ...(filters.search.trim().length > 0 && {
         titleOrDescriptionSearch: filters.search.trim()
+    }),
+
+    ...(filters.isFree !== null && {
+        isFree: filters.isFree
     })
 });

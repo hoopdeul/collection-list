@@ -1,19 +1,12 @@
 
 import axios from "axios";
 import {CollectionParams, Collection} from "../types/collections";
-import { Question } from "../types/components";
-import { QuestionParams } from "../helpers/buildQuestionParams";
 
 interface CollectionsResponse {
     data: Collection[];
     total: number;
     page: number;
     limit: number;
-}
-
-interface QuestionsResponce {
-  data: Question[];
-  total: number;
 }
 
 
@@ -33,7 +26,6 @@ export const getCollections = async (
                 limit,
                 ...filters
             },
-            paramsSerializer: { indexes: null },
             signal
         }
     );
@@ -51,17 +43,4 @@ export const getCollectionById = async (
     );
 
     return response.data;
-};
-
-export const getQuestions = async (page = 1, limit = 10, filters: QuestionParams = {}, signal?: AbortSignal): Promise<QuestionsResponce> => {
-  const response = await axios.get<QuestionsResponce>(`${BASE_URL}questions/public-questions`, {
-    params: {
-      page,
-      limit,
-      ...filters
-    },
-    signal
-  });
-
-  return response.data;
 };

@@ -23,15 +23,14 @@
     align-items: flex-start;
 }
 
-.content {
+.mainContent {
     width: 804px;
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
-
-.questionCard {
+.collectionCard {
     width: 804px;
     background-color: #ffffff;
     border-radius: 24px;
@@ -41,28 +40,47 @@
     gap: 10px;
 }
 
-.questionImage {
-    width: 160px;
-    height: 160px;
-    border-radius: 12px;
+.imageWrapper {
+    width: 149px;
+    min-width: 149px;
+    height: 157px;
+    overflow: hidden;
+    border-radius: 8px;
 }
 
-.questionHeader {
+.collectionImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.imagePlaceholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f0f0;
+    font-size: 40px;
+    font-weight: 600;
+    color: #777;
+}
+
+.collectionHeader {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
-.questionTitle {
+.collectionTitle {
     font-size: 24px;
 }
 
-.questionDescription {
+.collectionDescription {
     font-size: 16px;
 }
 
-
-.answerCard {
+.questionsAccessMessage {
     width: 804px;
     background-color: #ffffff;
     border-radius: 24px;
@@ -71,10 +89,6 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
-}
-
-.sectionTitle {
-    font-size: 24px;
 }
 
 .sidebar {
@@ -100,12 +114,12 @@
     font-size: 16px;
 }
 
-.levelStats {
+.infoList {
     display: flex;
     gap: 24px;
 }
 
-.levelStats p {
+.infoList p {
     background-color: #f8f8f8;
     padding: 6px 10px;
     border-radius: 8px;
@@ -130,7 +144,7 @@
     flex-wrap: wrap;
 }
 
-.skillTag {
+.specializationTag {
     padding: 6px 12px;
     border: 1px solid #6a0bff;
     border-radius: 12px;
@@ -148,28 +162,8 @@
     color: #6a0bff;
 }
 
-.imageWrapper {
-    width: 149px;
-    min-width: 149px;
-    height: 157px;
-    overflow: hidden;
-    border-radius: 8px;
-}
-
-.image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.imagePlaceholder {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #f0f0f0;
-    font-size: 40px;
-    font-weight: 600;
-    color: #777;
+.errorState {
+    max-width: 1216px;
+    margin: 0 auto;
+    padding: 40px 20px;
 }

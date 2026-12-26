@@ -1,6 +1,6 @@
 
 import { CollectionFilters } from "../../../types/collections";
-import { toggleInArray } from "../../../helpers/toggleFilters";
+import { toggleInArray, toggleSingle } from "../../../helpers/toggleFilters";
 import { useFetchList } from "../../../hooks/useFetchList";
 import { getList } from "../../../api/apiFilters";
 
@@ -24,6 +24,8 @@ interface CollectionSidebarProps {
 
 const fetchSpecializations = () =>
     getList<Specialization>("specializations");
+
+const availabilityOptions = [true, false];
 
 const CollectionSidebar = ({
     filters,
@@ -60,12 +62,23 @@ const CollectionSidebar = ({
                         prev => toggleInArray(prev, id)
                     )
                 }
+            />
 
-                // title='Специализация'
-                //                 items={specializations}
-                //                 isLoading={specLoading}
-                //                 isSelected={(spec) => filters.spec === spec.id}
-                //                 onToggle={(id) => updateFilter('spec', prev => toggleSingle(prev, id))}
+            <FilterList<boolean, boolean>
+                title="Доступность"
+                items={availabilityOptions}
+                getLabel={value =>
+                    value ? "Для всех" : "Для участников"
+                }
+                isSelected={value =>
+                    filters.isFree === value
+                }
+                onToggle={value =>
+                    updateFilter(
+                        "isFree",
+                        prev => toggleSingle(prev, value)
+                    )
+                }
             />
         </aside>
     );
