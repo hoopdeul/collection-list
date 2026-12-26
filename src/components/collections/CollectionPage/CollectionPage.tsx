@@ -65,7 +65,7 @@ const CollectionPage = () => {
 
     if (error && !collection) {
         return (
-            <div className={styles.notFound}>
+            <div className={styles.errorState}>
                 <p>Не удалось загрузить коллекцию.</p>
 
                 <Link to="/collections">
@@ -86,16 +86,16 @@ const CollectionPage = () => {
 
             <div className={styles.layout}>
 
-                <div className={styles.content}>
+                <div className={styles.mainContent}>
 
-                    <div className={styles.questionCard}>
+                    <div className={styles.collectionCard}>
 
                         <div className={styles.imageWrapper}>
                             {collection.imageSrc ? (
                                 <img
                                     src={collection.imageSrc}
                                     alt={collection.title}
-                                    className={styles.image}
+                                    className={styles.collectionImage}
                                     loading="lazy"
                                 />
                             ) : (
@@ -105,13 +105,13 @@ const CollectionPage = () => {
                             )}
                         </div>
 
-                        <div className={styles.questionHeader}>
+                        <div className={styles.collectionHeader}>
 
-                            <p className={styles.questionTitle}>
+                            <p className={styles.collectionTitle}>
                                 {collection.title}
                             </p>
 
-                            <p className={styles.questionDescription}>
+                            <p className={styles.collectionDescription}>
                                 {collection.description}
                             </p>
                         </div>
@@ -125,7 +125,7 @@ const CollectionPage = () => {
                                 setPage={setPage}
                             />
                         ) : (
-                            <p className={styles.answerCard}>
+                            <p className={styles.questionsAccessMessage}>
                                 Список вопросов доступен только участникам.
                             </p>
                         )}
@@ -147,7 +147,7 @@ const CollectionPage = () => {
                                 {collection.specializations.map((k, index) => (
                                     <p
                                         key={index}
-                                        className={styles.skillTag}
+                                        className={styles.specializationTag}
                                     >
                                         {k.title}
                                     </p>
@@ -160,8 +160,8 @@ const CollectionPage = () => {
 
                     <div className={styles.sidebarSection}>
                         <p className={styles.sidebarSectionTitle}>Доступ</p>
-                        <div className={styles.levelStats}>
-                            <span className={styles.skillTag}>
+                        <div className={styles.infoList}>
+                            <span className={styles.specializationTag}>
                                 {collection.isFree ? "Для всех" : "Для участников"}
                             </span>
                         </div>
@@ -169,8 +169,8 @@ const CollectionPage = () => {
 
                     <div className={styles.sidebarSection}>
                         <p className={styles.sidebarSectionTitle}>Компания</p>
-                        <div className={styles.levelStats}>
-                            <span className={styles.skillTag}>
+                        <div className={styles.infoList}>
+                            <span className={styles.specializationTag}>
                                 {collection.company?.title}
                             </span>
                         </div>
@@ -179,8 +179,8 @@ const CollectionPage = () => {
 
                     <div className={styles.sidebarSection}>
                         <p className={styles.sidebarSectionTitle}>Количество вопросов</p>
-                        <div className={styles.levelStats}>
-                            <span className={styles.skillTag}>
+                        <div className={styles.infoList}>
+                            <span className={styles.specializationTag}>
                                 {collection.questionsCount}
                             </span>
                         </div>

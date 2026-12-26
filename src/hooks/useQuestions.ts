@@ -15,7 +15,6 @@ export const useQuestions = (
 ) => {
     const { spec, skills, complexity, rate } = filters;
 
-    // Стабильные ключи для массивов, чтобы не зависеть от ссылки на массив
     const skillsKey = skills.join(",");
     const complexityKey = complexity.join(",");
     const rateKey = rate.join(",");

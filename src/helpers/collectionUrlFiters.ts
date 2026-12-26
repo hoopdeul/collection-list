@@ -5,7 +5,8 @@ import {
 
 export const emptyCollectionFilters: CollectionFilters = {
     specializations: [],
-    search: ""
+    search: "",
+    isFree: null
 };
 
 const parseNumberArray = (value: string | null): number[] => {
@@ -19,13 +20,23 @@ const parseNumberArray = (value: string | null): number[] => {
 
 export const parseCollectionFilters = (
     searchParams: URLSearchParams
-): CollectionFilters => ({
-    specializations: parseNumberArray(
-        searchParams.get("specializations")
-    ),
+): CollectionFilters => {
+    const isFreeParam = searchParams.get("isFree");
 
-    search: searchParams.get("titleOrDescriptionSearch") ?? ""
-});
+    return {
+        specializations: parseNumberArray(
+            searchParams.get("specializations")
+        ),
+
+        search: searchParams.get("titleOrDescriptionSearch") ?? "",
+
+        isFree: isFreeParam === "true"
+            ? true
+            : isFreeParam === "false"
+                ? false
+                : null
+    };
+};
 
 export const parseCollectionPage = (
     searchParams: URLSearchParams
@@ -46,6 +57,10 @@ export const serializeCollectionFilters = (
 
     if (filters.search.trim()) {
         params.titleOrDescriptionSearch = filters.search.trim();
+    }
+
+    if (filters.isFree !== null) {
+        params.isFree = String(filters.isFree);
     }
 
     return params;

@@ -55,4 +55,5 @@ export interface CollectionParams {
 export interface CollectionFilters {
     specializations: number[];
     search: string;
+    isFree: boolean | null
 }
