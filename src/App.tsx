@@ -1,9 +1,10 @@
 import { Navigate, Route, Routes } from "react-router"
 import { Footer } from "./components/common/Footer/Footer"
 import Header from "./components/common/Header/Header"
-import Main from "./components/questions/Main/Main"
 import { QuestionPage } from "./components/questions/QuestionPage/QuestionPage"
-import CollectionsPage from "./components/collections/CollectionPage/CollectionPage"
+import QuestionMain from "./components/questions/QuestionMain/QuestionMain"
+import CollectionMain from "./components/collections/CollectionMain/CollectionMain"
+import { CollectionPage } from "./components/collections/CollectionPage/CollectionPage"
 
 function App() {
   return (
@@ -14,7 +15,7 @@ function App() {
       <Routes>
         <Route
           path='/questions'
-          element={<Main />}
+          element={<QuestionMain />}
         />
 
         <Route
@@ -24,7 +25,12 @@ function App() {
 
         <Route
           path="/collections"
-          element={<CollectionsPage />}
+          element={<CollectionMain />}
+        />
+
+        <Route
+          path="/collections/:id"
+          element={<CollectionPage />}
         />
 
         <Route 

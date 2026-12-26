@@ -39,7 +39,7 @@ interface SidebarProps {
 const fetchSpecializations = () => getList<Specialization>('specializations');
 const fetchSkills = () => getList<Skill>('skills');
 
-const Sidebar = ({filters, updateFilter}: SidebarProps) => {
+const QuestionSidebar = ({filters, updateFilter}: SidebarProps) => {
 
     const {items: specializations, isLoading: specLoading} = useFetchList(fetchSpecializations);
     const {items: skills, isLoading: skillsLoading} = useFetchList(fetchSkills);
@@ -89,4 +89,4 @@ const Sidebar = ({filters, updateFilter}: SidebarProps) => {
     )
 }
 
-export default Sidebar;
+export default QuestionSidebar;

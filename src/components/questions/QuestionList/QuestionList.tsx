@@ -10,9 +10,10 @@ interface QuestionListProps {
     filters: Filters;
     page: number;
     setPage: (page: number) => void;
+    collectionId?: number;
 }
 
-const QuestionList = ({ filters, page, setPage }: QuestionListProps) => {
+const QuestionList = ({ filters, page, setPage, collectionId }: QuestionListProps) => {
 
     const {
         questions,
@@ -22,7 +23,7 @@ const QuestionList = ({ filters, page, setPage }: QuestionListProps) => {
         goToNextPage,
         goToPrevPage,
         goToPage
-    } = useQuestions(filters, filters.keywords, page, setPage);
+    } = useQuestions(filters, filters.keywords, page, setPage, collectionId);
 
     return (
         <section className={styles.questionContainer}>

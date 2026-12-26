@@ -1,5 +1,3 @@
-
-import CollectionCard from "../CollectionCard/CollectionCard";
 import Pagination from "../../common/Pagination/Pagination";
 import Skeleton from "../../common/Skeleton/Skeleton";
 import { CollectionFilters } from "../../../types/collections";
@@ -8,6 +6,7 @@ import {
     COLLECTIONS_PAGE_SIZE
 } from "../../../hooks/useCollections";
 import styles from "./styles.module.css";
+import CollectionItem from "../CollectionItem/CollectionItem";
 
 interface CollectionListProps {
     filters: CollectionFilters;
@@ -58,7 +57,7 @@ const CollectionList = ({
                 <>
                     <div className={styles.list}>
                         {collections.map(collection => (
-                            <CollectionCard
+                            <CollectionItem
                                 key={collection.id}
                                 collection={collection}
                             />

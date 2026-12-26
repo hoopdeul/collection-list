@@ -1,5 +1,5 @@
 import QuestionList from "../QuestionList/QuestionList";
-import Sidebar from "../Sidebar/Sidebar";
+import Sidebar from "../QuestionSidebar/QuestionSidebar";
 import styles from "./styles.module.css";
 import {
     parseFilters,
@@ -9,7 +9,7 @@ import {
 import { useUrlFilters } from "../../../hooks/useUrlFilters";
 import { Filters } from "../../../types/components";
 
-const Main = () => {
+const QuestionMain = () => {
     const { filters, page, updateFilter, setPage } = useUrlFilters<Filters>({
         parseFilters,
         serializeFilters,
@@ -33,4 +33,4 @@ const Main = () => {
     );
 };
 
-export default Main;
+export default QuestionMain;

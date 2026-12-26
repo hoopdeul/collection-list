@@ -1,4 +1,5 @@
 
+import { Link } from "react-router";
 import { Collection } from "../../../types/collections";
 import styles from "./styles.module.css";
 
@@ -6,10 +7,10 @@ interface CollectionCardProps {
     collection: Collection;
 }
 
-const CollectionCard = ({ collection }: CollectionCardProps) => {
+const CollectionItem = ({ collection }: CollectionCardProps) => {
     const {
+        id,
         title,
-        description,
         imageSrc,
         specializations,
         questionsCount,
@@ -18,6 +19,7 @@ const CollectionCard = ({ collection }: CollectionCardProps) => {
     } = collection;
 
     return (
+        <Link to={`/collections/${id}`} state={{collection}}>
         <article className={styles.card}>
             <div className={styles.imageWrapper}>
                 {imageSrc ? (
@@ -50,7 +52,7 @@ const CollectionCard = ({ collection }: CollectionCardProps) => {
                 )}
 
                     <p className={styles.description}>
-                        {description}
+                        {title}
                     </p>
 
                     <div className={styles.aa}>
@@ -77,7 +79,8 @@ const CollectionCard = ({ collection }: CollectionCardProps) => {
 
             </div>
         </article>
+        </Link>
     );
 };
 
-export default CollectionCard;
+export default CollectionItem;
